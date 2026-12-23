@@ -1,0 +1,34 @@
+DOG SKIN DISEASE CLASSIFICATION REPORT
+========================================
+
+Test images: 453
+Correct predictions: 404
+Incorrect predictions: 49
+Test accuracy: 89.18%
+Test loss: 0.2917
+
+Class                       Precision      Recall    F1-score     Support
+-----------------------------------------------------------------------------
+demodicosis                    0.8776      0.9773      0.9247          88
+Dermatitis                     0.8961      0.8415      0.8679          82
+Fungal_infections              0.8889      0.7143      0.7921          56
+Healthy                        0.9103      0.9595      0.9342          74
+Hypersensitivity               0.9643      0.7941      0.8710          34
+ringworm                       0.8740      0.9328      0.9024         119
+
+Macro Average                  0.9019      0.8699      0.8821         453
+Weighted Average               0.8932      0.8918      0.8897         453
+
+
+CONFUSION MATRIX
+================
+Rows = True Classes
+Columns = Predicted Classes
+
+             0       1       2       3       4       5
+    0       86       0       0       0       1       1
+    1        2      69       1       2       0       8
+    2        6       1      40       4       0       5
+    3        1       1       1      71       0       0
+    4        0       3       1       1      27       2
+    5        3       3       2       0       0     111

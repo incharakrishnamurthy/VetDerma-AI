@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>VetDerma AI</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* =========================
+           AUTHENTICATION SCREEN
+           ========================= */
+
+        #auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .auth-left {
+            width: 50%;
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #4f8df7,
+                #2f6fd6
+            );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .paw-box {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.12
+            );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin-bottom: 35px;
+        }
+
+        .paw-icon {
+            width: 120px;
+            height: 120px;
+
+            background: white;
+            border-radius: 25px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 55px;
+        }
+
+        .auth-left h1 {
+            font-size: 38px;
+            margin: 0 0 15px;
+        }
+
+        .auth-left p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 550px;
+        }
+
+        .auth-right {
+            width: 50%;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 470px;
+
+            background: white;
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(0, 0, 0, 0.10);
+        }
+
+        .auth-card h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .tab {
+            width: 50%;
+            padding: 14px;
+
+            border: none;
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            color: #6b7280;
+        }
+
+        .tab.active {
+            color: #2563eb;
+
+            border-bottom:
+                3px solid #2563eb;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #4f8df7;
+        }
+
+        .auth-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: #4f8df7;
+            color: white;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .auth-btn:hover {
+            background: #3678e5;
+        }
+
+        /* =========================
+           APPLICATION SCREEN
+           ========================= */
+
+        #app-screen {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-header {
+            background: white;
+
+            padding:
+                18px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow:
+                0 2px 12px
+                rgba(0, 0, 0, 0.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1f2937;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-email {
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            border: none;
+            border-radius: 8px;
+
+            padding:
+                10px 18px;
+
+            background: #eef2f7;
+            color: #1f2937;
+
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #e1e7ef;
+        }
+
+        .app-container {
+            max-width: 1100px;
+
+            margin:
+                35px auto;
+
+            padding:
+                0 20px;
+        }
+
+        .main-card {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 8px 30px
+                rgba(0, 0, 0, 0.07);
+        }
+
+        .main-card h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .animal-group {
+            margin-bottom: 22px;
+        }
+
+        .animal-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        #animal {
+            width: 100%;
+
+            padding: 14px;
+
+            border:
+                1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+        }
+
+        .upload-area {
+            border:
+                2px dashed #a9c4f5;
+
+            border-radius: 14px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+        .upload-area p {
+            color: #6b7280;
+            margin-top: 0;
+        }
+
+        .file-input {
+            width: 100%;
+            max-width: 450px;
+
+            padding: 12px;
+
+            border:
+                1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            background: white;
+        }
+
+        #preview {
+            display: none;
+
+            max-width: 100%;
+            max-height: 320px;
+
+            margin:
+                20px auto 0;
+
+            border-radius: 12px;
+
+            object-fit: contain;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.10);
+        }
+
+        .main-btn {
+            width: 100%;
+
+            margin-top: 22px;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: #4f8df7;
+            color: white;
+
+            font-size: 17px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .main-btn:hover {
+            background: #3678e5;
+        }
+
+        .loading {
+            display: none;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+        /* =========================
+           PREDICTION RESULT
+           ========================= */
+
+        .result {
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 25px;
+
+            background: #f8fafc;
+
+            border:
+                2px solid #4f8df7;
+
+            border-radius: 14px;
+
+            text-align: center;
+        }
+
+        .result h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .result-item {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 12px 15px;
+
+            margin-bottom: 10px;
+
+            background: white;
+
+            border-radius: 8px;
+
+            text-align: left;
+        }
+
+        .result-label {
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: #2563eb;
+            text-align: right;
+        }
+
+        .disease-result {
+            font-size: 25px;
+
+            font-weight: 800;
+
+            color: #2563eb;
+
+            margin:
+                10px 0 20px;
+        }
+
+        /* =========================
+           HISTORY
+           ========================= */
+
+        .section-card {
+            background: white;
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.06);
+        }
+
+        .section-header {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+        }
+
+        .section-header p {
+            margin: 5px 0 0;
+            color: #6b7280;
+        }
+
+        .secondary-btn {
+            padding:
+                10px 17px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .secondary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 600px;
+        }
+
+        th {
+            background: #f3f4f6;
+
+            padding: 13px;
+
+            text-align: left;
+
+            font-size: 14px;
+        }
+
+        td {
+            padding: 13px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #f9fafb;
+        }
+
+        .message {
+            padding: 15px;
+
+            text-align: center;
+
+            color: #6b7280;
+        }
+
+        /* =========================
+           RESPONSIVE
+           ========================= */
+
+        @media (max-width: 850px) {
+
+            #auth-screen {
+                flex-direction: column;
+            }
+
+            .auth-left,
+            .auth-right {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .auth-left {
+                padding: 50px 25px;
+            }
+
+            .auth-left h1 {
+                font-size: 30px;
+            }
+
+            .auth-right {
+                padding: 25px;
+            }
+
+            .app-header {
+                padding:
+                    15px 20px;
+            }
+
+            .header-user {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 5px;
+            }
+
+            .user-email {
+                display: none;
+            }
+
+            .result-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .result-value {
+                text-align: left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     AUTHENTICATION SCREEN
+     ===================================================== -->
+
+<div id="auth-screen">
+
+
+    <div class="auth-left">
+
+        <div class="paw-box">
+
+            <div class="paw-icon">
+                🐾
+            </div>
+
+        </div>
+
+        <h1>
+            AI is analyzing skin patterns
+        </h1>
+
+        <p>
+            Upload a photo of your cow or dog
+            and get an AI-based skin disease
+            prediction in seconds.
+        </p>
+
+    </div>
+
+
+    <div class="auth-right">
+
+        <div class="auth-card">
+
+            <h2>
+                VetDerma AI
+            </h2>
+
+
+            <div class="tabs">
+
+                <button
+                    id="login-tab"
+                    class="tab active"
+                    onclick="showLogin()">
+
+                    Login
+
+                </button>
+
+
+                <button
+                    id="register-tab"
+                    class="tab"
+                    onclick="showRegister()">
+
+                    Register
+
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <div
+                id="login-form"
+                class="auth-form active">
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="li-email"
+                        placeholder="Enter your email">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="li-pass"
+                        placeholder="Enter your password">
+
+                </div>
+
+
+                <button
+                    class="auth-btn"
+                    onclick="loginUser()">
+
+                    Login
+
+                </button>
+
+            </div>
+
+
+            <!-- REGISTER -->
+
+            <div
+                id="register-form"
+                class="auth-form">
+
+                <div class="form-group">
+
+                    <label>
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="re-name"
+                        placeholder="Enter your name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Role
+                    </label>
+
+                    <select id="re-role">
+
+                        <option value="Student">
+                            Student
+                        </option>
+
+                        <option value="Veterinarian">
+                            Veterinarian
+                        </option>
+
+                        <option value="Researcher">
+                            Researcher
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="re-email"
+                        placeholder="Enter your email">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="re-pass"
+                        placeholder="Minimum 6 characters">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="re-pass2"
+                        placeholder="Confirm your password">
+
+                </div>
+
+
+                <button
+                    class="auth-btn"
+                    onclick="registerUser()">
+
+                    Register
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     APPLICATION SCREEN
+     ===================================================== -->
+
+<div id="app-screen">
+
+
+    <header class="app-header">
+
+        <div class="app-title">
+            VetDerma AI
+        </div>
+
+
+        <div class="header-user">
+
+            <span
+                id="currentUserEmail"
+                class="user-email">
+            </span>
+
+
+            <button
+                class="logout-btn"
+                onclick="logoutUser()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <main class="app-container">
+
+
+        <!-- AI PREDICTION CARD -->
+
+        <div class="main-card">
+
+            <h1>
+                AI Skin Disease Detection
+            </h1>
+
+            <p class="subtitle">
+                Upload a skin image of a dog or cow
+                for AI-based disease prediction.
+            </p>
+
+
+            <!-- ANIMAL -->
+
+            <div class="animal-group">
+
+                <label>
+                    Select Animal
+                </label>
+
+                <select id="animal">
+
+                    <option value="dog">
+                        Dog
+                    </option>
+
+                    <option value="cow">
+                        Cow
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="upload-area">
+
+                <p>
+                    Select an image of the animal's skin
+                </p>
+
+
+                <input
+                    type="file"
+                    id="image"
+                    class="file-input"
+                    accept="image/*"
+                    onchange="previewImage()">
+
+
+                <img
+                    id="preview"
+                    alt="Image preview">
+
+            </div>
+
+
+            <!-- ANALYZE -->
+
+            <button
+                id="analyzeButton"
+                class="main-btn"
+                onclick="predictDisease()">
+
+                Analyze Image
+
+            </button>
+
+
+            <!-- LOADING -->
+
+            <div
+                id="loading"
+                class="loading">
+
+                Analyzing image...
+                Please wait.
+
+            </div>
+
+
+            <!-- =================================================
+                 COMPLETE PREDICTION RESULT
+                 ================================================= -->
+
+            <div
+                id="result"
+                class="result">
+
+                <h2>
+                    Prediction Result
+                </h2>
+
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Animal
+                    </span>
+
+                    <span
+                        id="predictedAnimal"
+                        class="result-value">
+                    </span>
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Disease
+                    </span>
+
+                    <span
+                        id="disease"
+                        class="disease-result">
+                    </span>
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Confidence
+                    </span>
+
+                    <span
+                        id="confidence"
+                        class="result-value">
+                    </span>
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Prediction ID
+                    </span>
+
+                    <span
+                        id="predictionId"
+                        class="result-value">
+                    </span>
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        User
+                    </span>
+
+                    <span
+                        id="predictionUser"
+                        class="result-value">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MY PREDICTION HISTORY
+             ================================================= -->
+
+        <div class="section-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        My Prediction History
+                    </h2>
+
+                    <p>
+                        Your previous AI predictions.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="secondary-btn"
+                    onclick="loadPredictionHistory()">
+
+                    Refresh History
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="historyMessage"
+                class="message">
+
+                Loading prediction history...
+
+            </div>
+
+
+            <div
+                id="historyTableContainer"
+                class="table-container"
+                style="display:none;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Animal
+                            </th>
+
+                            <th>
+                                Disease
+                            </th>
+
+                            <th>
+                                Confidence
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="historyTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             REGISTERED USERS
+             ================================================= -->
+
+        <div
+            id="registeredUsersSection"
+            class="section-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Registered Users
+                    </h2>
+
+                    <p>
+                        Registered names, emails and roles.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="loadRegisteredUsers()">
+
+                    Refresh Users
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="usersMessage"
+                class="message">
+
+                Loading users...
+
+            </div>
+
+
+            <div
+                id="usersTableContainer"
+                class="table-container"
+                style="display:none;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="usersTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   FLASK BACKEND
+   ===================================================== */
+
+const API_URL =
+    "http://127.0.0.1:5000";
+
+
+
+/* =====================================================
+   SHOW LOGIN
+   ===================================================== */
+
+function showLogin() {
+
+    document
+        .getElementById("login-form")
+        .classList.add("active");
+
+    document
+        .getElementById("register-form")
+        .classList.remove("active");
+
+
+    document
+        .getElementById("login-tab")
+        .classList.add("active");
+
+    document
+        .getElementById("register-tab")
+        .classList.remove("active");
+
+}
+
+
+
+/* =====================================================
+   SHOW REGISTER
+   ===================================================== */
+
+function showRegister() {
+
+    document
+        .getElementById("register-form")
+        .classList.add("active");
+
+    document
+        .getElementById("login-form")
+        .classList.remove("active");
+
+
+    document
+        .getElementById("register-tab")
+        .classList.add("active");
+
+    document
+        .getElementById("login-tab")
+        .classList.remove("active");
+
+}
+
+
+
+/* =====================================================
+   REGISTER USER
+   ===================================================== */
+
+async function registerUser() {
+
+    const name =
+        document
+        .getElementById("re-name")
+        .value
+        .trim();
+
+
+    const role =
+        document
+        .getElementById("re-role")
+        .value;
+
+
+    const email =
+        document
+        .getElementById("re-email")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const password =
+        document
+        .getElementById("re-pass")
+        .value;
+
+
+    const confirmPassword =
+        document
+        .getElementById("re-pass2")
+        .value;
+
+
+    if (
+        !name ||
+        !role ||
+        !email ||
+        !password ||
+        !confirmPassword
+    ) {
+
+        alert(
+            "Please fill all fields."
+        );
+
+        return;
+
+    }
+
+
+    if (password.length < 6) {
+
+        alert(
+            "Password must be at least 6 characters."
+        );
+
+        return;
+
+    }
+
+
+    if (password !== confirmPassword) {
+
+        alert(
+            "Passwords do not match."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/register`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        name: name,
+
+                        role: role,
+
+                        email: email,
+
+                        password: password
+
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Registration failed."
+            );
+
+        }
+
+
+        alert(
+            "Registration successful!"
+        );
+
+
+        document
+            .getElementById("li-email")
+            .value = email;
+
+
+        document
+            .getElementById("re-name")
+            .value = "";
+
+        document
+            .getElementById("re-email")
+            .value = "";
+
+        document
+            .getElementById("re-pass")
+            .value = "";
+
+        document
+            .getElementById("re-pass2")
+            .value = "";
+
+
+        showLogin();
+
+
+        /*
+           Refresh registered users
+           after a successful registration.
+        */
+
+        loadRegisteredUsers();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Registration error:",
+            error
+        );
+
+        alert(
+            error.message ||
+            "Cannot connect to backend."
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LOGIN USER
+   ===================================================== */
+
+async function loginUser() {
+
+    const email =
+        document
+        .getElementById("li-email")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const password =
+        document
+        .getElementById("li-pass")
+        .value;
+
+
+    if (!email || !password) {
+
+        alert(
+            "Please enter email and password."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/login`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        email: email,
+
+                        password: password
+
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                "Login failed."
+            );
+
+        }
+
+
+        /*
+           Save only safe user information.
+           Password is NOT stored here.
+        */
+
+        localStorage.setItem(
+            "vetderma_logged_in",
+            "true"
+        );
+
+
+        localStorage.setItem(
+            "vetderma_user",
+            JSON.stringify(
+                data.user
+            )
+        );
+
+
+        enterApp();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Login error:",
+            error
+        );
+
+        alert(
+            error.message ||
+            "Cannot connect to backend."
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   ENTER APPLICATION
+   ===================================================== */
+
+function enterApp() {
+
+    document
+        .getElementById("auth-screen")
+        .style.display = "none";
+
+
+    document
+        .getElementById("app-screen")
+        .style.display = "block";
+
+
+    const savedUser =
+        localStorage.getItem(
+            "vetderma_user"
+        );
+
+
+    if (savedUser) {
+
+        const user =
+            JSON.parse(savedUser);
+
+
+        document
+            .getElementById(
+                "currentUserEmail"
+            )
+            .textContent =
+            user.name +
+            " | " +
+            user.email;
+
+    }
+
+
+    /*
+       Load history automatically.
+    */
+
+    loadPredictionHistory();
+
+
+    /*
+       Load registered users automatically.
+    */
+
+    loadRegisteredUsers();
+
+}
+
+
+
+/* =====================================================
+   LOGOUT
+   ===================================================== */
+
+function logoutUser() {
+
+    localStorage.removeItem(
+        "vetderma_logged_in"
+    );
+
+
+    localStorage.removeItem(
+        "vetderma_user"
+    );
+
+
+    document
+        .getElementById("auth-screen")
+        .style.display = "flex";
+
+
+    document
+        .getElementById("app-screen")
+        .style.display = "none";
+
+
+    document
+        .getElementById("li-pass")
+        .value = "";
+
+
+
+    showLogin();
+
+}
+
+
+
+/* =====================================================
+   IMAGE PREVIEW
+   ===================================================== */
+
+function previewImage() {
+
+    const file =
+        document
+        .getElementById("image")
+        .files[0];
+
+
+    const preview =
+        document
+        .getElementById("preview");
+
+
+    if (!file) {
+
+        preview.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    preview.src =
+        URL.createObjectURL(file);
+
+
+    preview.style.display =
+        "block";
+
+
+    /*
+       Hide old prediction
+       when a new image is selected.
+    */
+
+    document
+        .getElementById("result")
+        .style.display =
+        "none";
+
+}
+
+
+
+/* =====================================================
+   AI PREDICTION
+   ===================================================== */
+
+async function predictDisease() {
+
+    const file =
+        document
+        .getElementById("image")
+        .files[0];
+
+
+    const animal =
+        document
+        .getElementById("animal")
+        .value;
+
+
+    if (!file) {
+
+        alert(
+            "Please select an image first."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Get logged-in user.
+    */
+
+    const savedUser =
+        localStorage.getItem(
+            "vetderma_user"
+        );
+
+
+    if (!savedUser) {
+
+        alert(
+            "Please login before making a prediction."
+        );
+
+        return;
+
+    }
+
+
+    const user =
+        JSON.parse(savedUser);
+
+
+    /*
+       Create FormData.
+    */
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "image",
+        file
+    );
+
+
+    formData.append(
+        "animal",
+        animal
+    );
+
+
+    /*
+       Send logged-in user's email
+       to Flask.
+    */
+
+    formData.append(
+        "user_email",
+        user.email
+    );
+
+
+    const loading =
+        document
+        .getElementById("loading");
+
+
+    const result =
+        document
+        .getElementById("result");
+
+
+    const analyzeButton =
+        document
+        .getElementById(
+            "analyzeButton"
+        );
+
+
+    loading.style.display =
+        "block";
+
+
+    result.style.display =
+        "none";
+
+
+    analyzeButton.disabled =
+        true;
+
+
+    analyzeButton.textContent =
+        "Analyzing...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/predict`,
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Prediction failed."
+            );
+
+        }
+
+
+        /*
+           ==========================================
+           THIS IS THE COMPLETE PREDICTION RESULT
+           ==========================================
+        */
+
+
+        document
+            .getElementById(
+                "predictedAnimal"
+            )
+            .textContent =
+            data.animal;
+
+
+        document
+            .getElementById(
+                "disease"
+            )
+            .textContent =
+            data.disease;
+
+
+        document
+            .getElementById(
+                "confidence"
+            )
+            .textContent =
+            data.confidence +
+            "%";
+
+
+        document
+            .getElementById(
+                "predictionId"
+            )
+            .textContent =
+            data.prediction_id ||
+            "N/A";
+
+
+        document
+            .getElementById(
+                "predictionUser"
+            )
+            .textContent =
+            user.email;
+
+
+        /*
+           Show result.
+        */
+
+        result.style.display =
+            "block";
+
+
+        /*
+           Refresh prediction history
+           after a successful prediction.
+        */
+
+        loadPredictionHistory();
+
+
+        /*
+           Scroll to prediction result.
+        */
+
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Prediction error:",
+            error
+        );
+
+
+        alert(
+            error.message ||
+            "Cannot connect to backend. " +
+            "Make sure Flask is running."
+        );
+
+    }
+
+    finally {
+
+        loading.style.display =
+            "none";
+
+
+        analyzeButton.disabled =
+            false;
+
+
+        analyzeButton.textContent =
+            "Analyze Image";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LOAD MY PREDICTION HISTORY
+   ===================================================== */
+
+async function loadPredictionHistory() {
+
+    const message =
+        document
+        .getElementById(
+            "historyMessage"
+        );
+
+
+    const tableContainer =
+        document
+        .getElementById(
+            "historyTableContainer"
+        );
+
+
+    const tableBody =
+        document
+        .getElementById(
+            "historyTableBody"
+        );
+
+
+    const savedUser =
+        localStorage.getItem(
+            "vetderma_user"
+        );
+
+
+    if (!savedUser) {
+
+        message.style.display =
+            "block";
+
+        message.textContent =
+            "Please login to view prediction history.";
+
+        tableContainer.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    const user =
+        JSON.parse(savedUser);
+
+
+    message.style.display =
+        "block";
+
+    message.textContent =
+        "Loading prediction history...";
+
+
+    tableContainer.style.display =
+        "none";
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/predictions?email=${encodeURIComponent(user.email)}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Failed to load prediction history."
+            );
+
+        }
+
+
+        tableBody.innerHTML =
+            "";
+
+
+        if (
+            !data.predictions ||
+            data.predictions.length === 0
+        ) {
+
+            message.textContent =
+                "No predictions found.";
+
+            return;
+
+        }
+
+
+        data.predictions.forEach(
+            prediction => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const date =
+                    prediction.created_at
+                    ? new Date(
+                        prediction.created_at
+                    ).toLocaleString()
+                    : "N/A";
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${prediction.id}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            prediction.animal
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            prediction.disease
+                        )}
+                    </td>
+
+                    <td>
+                        ${prediction.confidence}%
+                    </td>
+
+                    <td>
+                        ${escapeHtml(date)}
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+        message.style.display =
+            "none";
+
+
+        tableContainer.style.display =
+            "block";
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "History error:",
+            error
+        );
+
+
+        message.style.display =
+            "block";
+
+
+        message.textContent =
+            "Cannot load prediction history. " +
+            "Make sure Flask is running.";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LOAD REGISTERED USERS
+   ===================================================== */
+
+async function loadRegisteredUsers() {
+
+    const message =
+        document
+        .getElementById(
+            "usersMessage"
+        );
+
+
+    const tableContainer =
+        document
+        .getElementById(
+            "usersTableContainer"
+        );
+
+
+    const tableBody =
+        document
+        .getElementById(
+            "usersTableBody"
+        );
+
+
+    message.style.display =
+        "block";
+
+
+    message.textContent =
+        "Loading users...";
+
+
+    tableContainer.style.display =
+        "none";
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/users`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Failed to load users."
+            );
+
+        }
+
+
+        tableBody.innerHTML =
+            "";
+
+
+        if (
+            !data.users ||
+            data.users.length === 0
+        ) {
+
+            message.textContent =
+                "No registered users found.";
+
+            return;
+
+        }
+
+
+        data.users.forEach(
+            user => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${user.id}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.name
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.email
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.role
+                        )}
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+        message.style.display =
+            "none";
+
+
+        tableContainer.style.display =
+            "block";
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Users loading error:",
+            error
+        );
+
+
+        message.style.display =
+            "block";
+
+
+        message.textContent =
+            "Cannot load registered users. " +
+            "Make sure Flask is running.";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SECURITY HELPER
+   ===================================================== */
+
+function escapeHtml(value) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        value ?? "";
+
+
+    return div.innerHTML;
+
+}
+
+
+
+/* =====================================================
+   PAGE LOAD
+   ===================================================== */
+
+window.onload = function () {
+
+    const loggedIn =
+        localStorage.getItem(
+            "vetderma_logged_in"
+        );
+
+
+    const savedUser =
+        localStorage.getItem(
+            "vetderma_user"
+        );
+
+
+    if (
+        loggedIn === "true" &&
+        savedUser
+    ) {
+
+        enterApp();
+
+    }
+
+};
+
+</script>
+
+
+</body>
+
+</html>

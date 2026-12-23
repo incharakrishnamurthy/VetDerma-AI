@@ -1,0 +1,429 @@
+/* =========================================
+   VETDERMA AI - STYLE
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f4f7f6;
+    color: #222;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* =========================================
+   AUTH SCREEN
+   ========================================= */
+
+#auth-screen {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 20px;
+}
+
+/* =========================================
+   APP SCREEN
+   ========================================= */
+
+#app-screen {
+    width: 100%;
+    min-height: 100vh;
+
+    display: block;
+
+    overflow: visible;
+}
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+main {
+    width: 100%;
+
+    position: relative;
+
+    overflow: visible;
+}
+
+section {
+    position: relative;
+
+    width: 100%;
+
+    overflow: visible;
+}
+
+/* =========================================
+   CONTAINERS
+   ========================================= */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 30px 20px 60px;
+}
+
+/* =========================================
+   CARDS
+   ========================================= */
+
+.card {
+    position: relative;
+
+    width: 100%;
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    overflow: visible;
+}
+
+/* =========================================
+   RESULT SECTION
+   ========================================= */
+
+/*
+   IMPORTANT:
+   Keep the prediction result in normal page flow.
+   Do NOT make this fixed or absolute.
+*/
+
+#resultSection,
+#result-section,
+#predictionResult,
+#prediction-result,
+#result {
+    position: relative;
+
+    width: 100%;
+
+    display: block;
+
+    visibility: visible;
+
+    opacity: 1;
+
+    height: auto;
+
+    min-height: 100px;
+
+    margin: 30px 0;
+
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 16px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    overflow: visible;
+
+    clear: both;
+}
+
+/* =========================================
+   RESULT TEXT
+   ========================================= */
+
+#diseaseResult,
+#disease-result,
+#diseaseName,
+#disease {
+    display: block;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    margin: 10px 0;
+
+    word-break: break-word;
+}
+
+#confidenceResult,
+#confidence-result,
+#confidence {
+    display: block;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin: 10px 0;
+}
+
+#animalResult,
+#animal-result,
+#resultAnimal {
+    display: block;
+
+    font-size: 18px;
+
+    margin: 10px 0;
+}
+
+/* =========================================
+   IMAGE PREVIEW
+   ========================================= */
+
+#imagePreview,
+#image-preview,
+#previewImage,
+#preview {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    margin: 20px auto;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+#imagePreview img,
+#image-preview img,
+#previewImage img,
+#preview img {
+    width: 100%;
+
+    max-height: 400px;
+
+    object-fit: contain;
+
+    display: block;
+
+    border-radius: 12px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+button {
+    cursor: pointer;
+
+    border: none;
+
+    font-family: inherit;
+}
+
+#predictButton,
+#predict-btn,
+#predictBtn {
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+#predictButton:hover,
+#predict-btn:hover,
+#predictBtn:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+/* =========================================
+   FORMS
+   ========================================= */
+
+form {
+    position: relative;
+
+    width: 100%;
+
+    overflow: visible;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+
+    font-family: inherit;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    background: white;
+
+    font-size: 16px;
+}
+
+/* =========================================
+   HISTORY
+   ========================================= */
+
+#predictionHistory,
+#prediction-history,
+#historyList,
+#history-list {
+    position: relative;
+
+    width: 100%;
+
+    display: block;
+
+    overflow: visible;
+
+    margin-top: 25px;
+}
+
+.history-item {
+    position: relative;
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    border: 1px solid #ddd;
+
+    overflow: visible;
+}
+
+/* =========================================
+   MESSAGE
+   ========================================= */
+
+#message,
+#statusMessage,
+#status-message,
+#alert,
+.vetderma-message {
+    position: relative;
+
+    width: 100%;
+
+    margin: 15px 0;
+
+    padding: 12px 15px;
+
+    border-radius: 8px;
+}
+
+/* =========================================
+   PREVENT PAGE JUMPING
+   ========================================= */
+
+#app-screen,
+#app-screen *,
+main,
+main *,
+section {
+    max-width: 100%;
+}
+
+/*
+   Do NOT use fixed positioning for the result.
+*/
+
+#resultSection,
+#result-section,
+#predictionResult,
+#prediction-result,
+#result {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    transform: none !important;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 20px 15px 40px;
+    }
+
+    #resultSection,
+    #result-section,
+    #predictionResult,
+    #prediction-result,
+    #result {
+        padding: 20px;
+
+        margin: 20px 0;
+    }
+
+    #diseaseResult,
+    #disease-result,
+    #diseaseName,
+    #disease {
+        font-size: 23px;
+    }
+
+    #predictButton,
+    #predict-btn,
+    #predictBtn {
+        width: 100%;
+    }
+}

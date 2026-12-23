@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+flask-cors
+pymongo
+python-dotenv
+Pillow
+numpy
+tensorflow==2.21.0
+gunicorn

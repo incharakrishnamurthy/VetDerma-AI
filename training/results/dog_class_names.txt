@@ -1,0 +1,6 @@
+0 = demodicosis
+1 = Dermatitis
+2 = Fungal_infections
+3 = Healthy
+4 = Hypersensitivity
+5 = ringworm

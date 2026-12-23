@@ -1,0 +1,15 @@
+COW SKIN DISEASE CLASSIFICATION REPORT
+========================================
+
+Test images: 490
+Test accuracy: 0.9143
+Test accuracy percentage: 91.43%
+
+Class                       Precision      Recall    F1-score   Support
+-------------------------------------------------------------------------
+foot-and-mouth                 0.9369      0.9204      0.9286       113
+healthy                        0.9077      0.9077      0.9077       195
+lumpy                          0.9076      0.9176      0.9126       182
+-------------------------------------------------------------------------
+Macro Average                  0.9174      0.9152      0.9163       490
+Weighted Average               0.9144      0.9143      0.9143       490

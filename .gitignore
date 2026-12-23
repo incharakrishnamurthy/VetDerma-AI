@@ -1,0 +1,21 @@
+venv/
+__pycache__/
+*.pyc
+*.zip
+dataset/
+uploads/
+.env
+*_backup.keras
+# Additional deployment exclusions
+venv311/
+venv313/
+.venv/
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Training datasets are not required for deployment
+training/dataset/
+training/raw_data/
+training/**/dataset/
